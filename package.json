@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.84.1",
-    "axios": "^1.11.0",
+    "axios": "1.22.0",
     "cookie": "^1.0.2",
-    "next": "15.4.4",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hot-toast": "^2.5.2",
@@ -29,10 +29,15 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.4.4",
+    "eslint-config-next": "15.5.31",
     "eslint-config-prettier": "^10.1.8",
     "gh-pages": "^6.3.0",
     "prettier": "^3.6.2",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
   }
 }
