@@ -143,32 +143,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Кешування для важких сторінок
+      // Cookie-authenticated notes and profile responses must never be shared-cacheable.
       {
-        source: "/notes/filter/:slug*",
+        source: "/notes/:path*",
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=300, must-revalidate",
-          },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
         ],
       },
       {
-        source: "/notes/:id",
+        source: "/profile/:path*",
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=600, must-revalidate",
-          },
-        ],
-      },
-      {
-        source: "/profile",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=1800, must-revalidate",
-          },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
         ],
       },
       {
